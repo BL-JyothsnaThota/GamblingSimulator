@@ -6,24 +6,30 @@ public class GamblingSimulator {
 
     public static void main(String[] args) {
 
-        int stake = 100;
-        int bet = 1;
-        int winLimit = 150;
-        int lossLimit = 50;
+        int totalAmount = 0;
+        int days = 20;
 
         Random random = new Random();
 
-        while (stake > lossLimit && stake < winLimit) {
+        for (int day = 1; day <= days; day++) {
 
-            if (random.nextBoolean()) {
-                stake += bet;
-            } else {
-                stake -= bet;
+            int stake = 100;
+
+            while (stake > 50 && stake < 150) {
+                if (random.nextBoolean()) {
+                    stake++;
+                } else {
+                    stake--;
+                }
             }
+
+            int dailyResult = stake - 100;
+            totalAmount += dailyResult;
+
+            System.out.println("Day " + day + " result: " + dailyResult);
         }
 
-        System.out.println("Gambling stopped for the day");
-        System.out.println("Final Stake: $" + stake);
+        System.out.println("Total Amount after 20 days: " + totalAmount);
     }
 }
 

@@ -6,11 +6,7 @@ public class GamblingSimulator {
 
     public static void main(String[] args) {
 
-        int maxWin = Integer.MIN_VALUE;
-        int maxLoss = Integer.MAX_VALUE;
-        int luckiestDay = 0;
-        int unluckiestDay = 0;
-
+        int totalAmount = 0;
         Random random = new Random();
 
         for (int day = 1; day <= 20; day++) {
@@ -25,21 +21,14 @@ public class GamblingSimulator {
                 }
             }
 
-            int dailyResult = stake - 100;
-
-            if (dailyResult > maxWin) {
-                maxWin = dailyResult;
-                luckiestDay = day;
-            }
-
-            if (dailyResult < maxLoss) {
-                maxLoss = dailyResult;
-                unluckiestDay = day;
-            }
+            totalAmount += (stake - 100);
         }
 
-        System.out.println("Luckiest Day: Day " + luckiestDay);
-        System.out.println("Unluckiest Day: Day " + unluckiestDay);
+        if (totalAmount > 0) {
+            System.out.println("Gambler continues next month 👍");
+        } else {
+            System.out.println("Gambler stops gambling 👎");
+        }
     }
 }
 
